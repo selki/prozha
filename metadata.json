@@ -1,0 +1,8 @@
+{
+  "name": "پروژه‌لینکس | بازارکار فریلنسری و فروشگاه خدمات آنلاین (prozhalinx.ir)",
+  "description": "پلتفرم جامع برون‌سپاری پروژه‌ها، فروشگاه بسته‌های خدماتی فریلنسرها (پروژه‌لینکس شاپ) و سیستم پرداخت امن مرحله‌ای.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

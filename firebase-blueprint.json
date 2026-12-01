@@ -1,0 +1,2094 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private user account, PII (email), and financial wallet balances owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User full name shown across marketplace."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Private email address (PII, never publicly readable)."
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Professional title for freelancer or company role."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Short biography or specialization overview."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Up to 10 core skills."
+        },
+        "walletBalance": {
+          "type": "number",
+          "description": "Available Toman balance in wallet."
+        },
+        "escrowBalance": {
+          "type": "number",
+          "description": "Total Toman currently locked in active escrow contracts."
+        },
+        "completedProjects": {
+          "type": "number",
+          "description": "Count of completed projects and shop orders."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average marketplace rating between 0 and 5."
+        },
+        "identityStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified", "rejected"],
+          "description": "Current Shahkar identity verification status."
+        },
+        "identityTrackingCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Latest Shahkar inquiry tracking code."
+        },
+        "maskedMobile": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Masked Iranian mobile number after Shahkar verification."
+        },
+        "maskedNationalId": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Masked Iranian National ID after Shahkar verification."
+        },
+        "identityVerifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when Shahkar verification succeeded."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "System-level RBAC access role flag stored in Firestore (admin-only writable)."
+        },
+        "accountRole": {
+          "type": "string",
+          "enum": ["freelancer", "employer", "both"],
+          "description": "User marketplace role selection."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user completed the full role-specific registration form."
+        },
+        "primaryCategory": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"],
+          "description": "Primary specialization or hiring category."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "City or province."
+        },
+        "experienceYears": {
+          "type": "number",
+          "description": "Years of freelance or industry experience (0 to 50)."
+        },
+        "hourlyRate": {
+          "type": "number",
+          "description": "Freelancer indicative hourly rate in Toman."
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["full_time", "part_time", "project_based", "unavailable"],
+          "description": "Freelancer current availability status."
+        },
+        "education": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Education degree or certification summary."
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "External portfolio HTTPS URL."
+        },
+        "languages": {
+          "type": "array",
+          "description": "Up to 6 spoken/working languages."
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["individual", "company"],
+          "description": "Employer legal type (individual or company)."
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Employer company or brand name."
+        },
+        "companyIndustry": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Employer business industry."
+        },
+        "teamSize": {
+          "type": "string",
+          "enum": ["1", "2_10", "11_50", "50_plus"],
+          "description": "Employer team size band."
+        },
+        "companyWebsite": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Employer company HTTPS website."
+        },
+        "hiringFocus": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Summary of employer typical outsourcing or hiring needs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "headline",
+        "bio",
+        "skills",
+        "walletBalance",
+        "escrowBalance",
+        "completedProjects",
+        "rating",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "PII-free public freelancer/client profile card for marketplace discovery.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "skills": {
+          "type": "array"
+        },
+        "completedProjects": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "identityStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified", "rejected"]
+        },
+        "accountRole": {
+          "type": "string",
+          "enum": ["freelancer", "employer", "both"]
+        },
+        "primaryCategory": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "experienceYears": {
+          "type": "number"
+        },
+        "hourlyRate": {
+          "type": "number"
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["full_time", "part_time", "project_based", "unavailable"]
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["individual", "company"]
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "companyIndustry": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teamSize": {
+          "type": "string",
+          "enum": ["1", "2_10", "11_50", "50_plus"]
+        },
+        "companyWebsite": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "headline",
+        "skills",
+        "completedProjects",
+        "rating",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Freelance project posted by a client for bidding and milestone escrow.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 3000
+        },
+        "budgetMin": {
+          "type": "number"
+        },
+        "budgetMax": {
+          "type": "number"
+        },
+        "deadlineDays": {
+          "type": "number"
+        },
+        "skills": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_progress", "delivered", "completed", "cancelled"]
+        },
+        "proposalsCount": {
+          "type": "number"
+        },
+        "selectedFreelancerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "selectedFreelancerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "agreedAmount": {
+          "type": "number"
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "clientName",
+        "title",
+        "category",
+        "description",
+        "budgetMin",
+        "budgetMax",
+        "deadlineDays",
+        "skills",
+        "status",
+        "proposalsCount",
+        "selectedFreelancerId",
+        "selectedFreelancerName",
+        "agreedAmount",
+        "deliveryNote",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Bid submitted by a freelancer on a specific project.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "freelancerHeadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "deliveryDays": {
+          "type": "number"
+        },
+        "coverLetter": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "clientId",
+        "freelancerId",
+        "freelancerName",
+        "freelancerHeadline",
+        "amount",
+        "deliveryDays",
+        "coverLetter",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShopPackage": {
+      "title": "ShopPackage",
+      "description": "Packaged fixed-scope freelance service sold directly in Prozhalinx Shop.",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sellerHeadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 3000
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "deliverables": {
+          "type": "array"
+        },
+        "basicPrice": {
+          "type": "number"
+        },
+        "basicDays": {
+          "type": "number"
+        },
+        "basicRevisions": {
+          "type": "number"
+        },
+        "standardPrice": {
+          "type": "number"
+        },
+        "standardDays": {
+          "type": "number"
+        },
+        "standardRevisions": {
+          "type": "number"
+        },
+        "premiumPrice": {
+          "type": "number"
+        },
+        "premiumDays": {
+          "type": "number"
+        },
+        "premiumRevisions": {
+          "type": "number"
+        },
+        "ordersCount": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sellerId",
+        "sellerName",
+        "sellerHeadline",
+        "title",
+        "category",
+        "summary",
+        "description",
+        "coverImage",
+        "deliverables",
+        "basicPrice",
+        "basicDays",
+        "basicRevisions",
+        "standardPrice",
+        "standardDays",
+        "standardRevisions",
+        "premiumPrice",
+        "premiumDays",
+        "premiumRevisions",
+        "ordersCount",
+        "rating",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShopOrder": {
+      "title": "ShopOrder",
+      "description": "Direct purchase order of a Prozhalinx Shop service package backed by escrow.",
+      "type": "object",
+      "properties": {
+        "packageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "packageTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["basic", "standard", "premium"]
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "platformFee": {
+          "type": "number"
+        },
+        "deliveryDays": {
+          "type": "number"
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_escrow", "delivered", "completed", "disputed", "refunded"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "packageId",
+        "packageTitle",
+        "tier",
+        "buyerId",
+        "buyerName",
+        "sellerId",
+        "sellerName",
+        "amount",
+        "platformFee",
+        "deliveryDays",
+        "requirements",
+        "deliveryNote",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EscrowContract": {
+      "title": "EscrowContract",
+      "description": "Safe payment milestone holding funds between payer and payee until verified delivery.",
+      "type": "object",
+      "properties": {
+        "refType": {
+          "type": "string",
+          "enum": ["project", "shop_order"]
+        },
+        "refId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "payerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "payerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "payeeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "payeeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "platformFee": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["funded", "delivered", "released", "disputed", "refunded"]
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "refType",
+        "refId",
+        "title",
+        "payerId",
+        "payerName",
+        "payeeId",
+        "payeeName",
+        "amount",
+        "platformFee",
+        "status",
+        "deliveryNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable financial ledger record for wallet deposits, escrow locks, releases, and fees.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "escrow_lock", "escrow_release", "refund"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "balanceAfter": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "refId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "amount",
+        "balanceAfter",
+        "description",
+        "refId",
+        "createdAt"
+      ]
+    },
+    "ProjectThread": {
+      "title": "ProjectThread",
+      "description": "Private 1-on-1 messaging thread between a project owner and a freelancer for pre-award clarification or active project collaboration.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["pre_award", "active_work"]
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lastSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "messagesCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "projectTitle",
+        "clientId",
+        "clientName",
+        "freelancerId",
+        "freelancerName",
+        "phase",
+        "lastMessageText",
+        "lastSenderId",
+        "messagesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ThreadMessage": {
+      "title": "ThreadMessage",
+      "description": "Immutable real-time chat message inside a project thread.",
+      "type": "object",
+      "properties": {
+        "threadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["client", "freelancer"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "threadId",
+        "projectId",
+        "clientId",
+        "freelancerId",
+        "senderId",
+        "senderName",
+        "senderRole",
+        "body",
+        "createdAt"
+      ]
+    },
+    "ProjectMilestone": {
+      "title": "ProjectMilestone",
+      "description": "Task milestone defined for a project with visual completion progress and direct linkage to an Escrow payment contract.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "amount": {
+          "type": "number"
+        },
+        "dueDays": {
+          "type": "number"
+        },
+        "progress": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["planned", "funded", "in_progress", "delivered", "released"]
+        },
+        "escrowId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "clientId",
+        "freelancerId",
+        "title",
+        "description",
+        "amount",
+        "dueDays",
+        "progress",
+        "status",
+        "escrowId",
+        "deliveryNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified post-completion rating and review submitted after a project or shop service order is completed, scoring quality, communication, and professionalism.",
+      "type": "object",
+      "properties": {
+        "refType": {
+          "type": "string",
+          "enum": ["project", "shop_order"]
+        },
+        "refId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "refTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "packageId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reviewerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reviewerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "qualityRating": {
+          "type": "number"
+        },
+        "communicationRating": {
+          "type": "number"
+        },
+        "professionalismRating": {
+          "type": "number"
+        },
+        "overallRating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "targetRole": {
+          "type": "string",
+          "enum": ["freelancer", "employer"],
+          "description": "Role of the user receiving this review (defaults to freelancer for legacy reviews)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "refType",
+        "refId",
+        "refTitle",
+        "packageId",
+        "freelancerId",
+        "freelancerName",
+        "reviewerId",
+        "reviewerName",
+        "qualityRating",
+        "communicationRating",
+        "professionalismRating",
+        "overallRating",
+        "comment",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Administrator-managed news, tutorials, and success stories published for SEO and user engagement.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["news", "tutorial", "success_story"]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 320
+        },
+        "content": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 15000
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tags": {
+          "type": "array"
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 70
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 170
+        },
+        "readMinutes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "category",
+        "excerpt",
+        "content",
+        "coverImage",
+        "tags",
+        "seoTitle",
+        "seoDescription",
+        "readMinutes",
+        "status",
+        "featured",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User-owned bookmark referencing either a saved freelance project or a saved Prozhalinx Shop package.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["project", "shop_package"]
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "priceMin": {
+          "type": "number"
+        },
+        "priceMax": {
+          "type": "number"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "itemType",
+        "itemId",
+        "title",
+        "category",
+        "ownerName",
+        "priceMin",
+        "priceMax",
+        "coverImage",
+        "createdAt"
+      ]
+    },
+    "ConsultationRequest": {
+      "title": "ConsultationRequest",
+      "description": "Project scoping and specialist matching consultation request submitted by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "budgetRange": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "contacted", "scheduled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "contactPhone",
+        "category",
+        "budgetRange",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    },
+    "IdentityVerification": {
+      "title": "IdentityVerification",
+      "description": "Immutable Shahkar mobile-to-national-ID verification audit log owned strictly by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackingCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "maskedMobile": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "maskedNationalId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "nationalIdHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "operatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "providerMode": {
+          "type": "string",
+          "enum": ["mock_shahkar", "live_shahkar"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["verified", "rejected"]
+        },
+        "responseCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "responseMessage": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "trackingCode",
+        "maskedMobile",
+        "maskedNationalId",
+        "nationalIdHash",
+        "operatorName",
+        "providerMode",
+        "status",
+        "responseCode",
+        "responseMessage",
+        "createdAt"
+      ]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Structured Ponisha-inspired freelancer resume document owned 1:1 by the user and optionally published to their public profile.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "contactNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "skills": {
+          "type": "array",
+          "description": "Up to 15 technical or creative skills."
+        },
+        "experiences": {
+          "type": "array",
+          "description": "Up to 12 structured work experience records."
+        },
+        "educations": {
+          "type": "array",
+          "description": "Up to 8 education records."
+        },
+        "certifications": {
+          "type": "array",
+          "description": "Up to 10 certifications or awards."
+        },
+        "languages": {
+          "type": "array",
+          "description": "Up to 6 spoken/working languages."
+        },
+        "portfolioLinks": {
+          "type": "array",
+          "description": "Up to 6 sanitized HTTPS links."
+        },
+        "templateStyle": {
+          "type": "string",
+          "enum": ["classic", "modern", "minimal"]
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "jobTitle",
+        "city",
+        "contactNote",
+        "summary",
+        "skills",
+        "experiences",
+        "educations",
+        "certifications",
+        "languages",
+        "portfolioLinks",
+        "templateStyle",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "PersonalityResult": {
+      "title": "PersonalityResult",
+      "description": "Career and work-style personality assessment result stored 1:1 per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mbtiType": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[EI][SN][TF][JP]$"
+        },
+        "mbtiTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "workStyle": {
+          "type": "string",
+          "enum": ["analytical", "creative", "collaborative", "executor"]
+        },
+        "extraversion": {
+          "type": "number"
+        },
+        "intuition": {
+          "type": "number"
+        },
+        "thinking": {
+          "type": "number"
+        },
+        "judging": {
+          "type": "number"
+        },
+        "strengths": {
+          "type": "array"
+        },
+        "idealRoles": {
+          "type": "array"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "bigFive": {
+          "type": "object",
+          "description": "Optional standardized Big Five (OCEAN) scores (0-100) and trait analysis."
+        },
+        "disc": {
+          "type": "object",
+          "description": "Optional standardized DISC workplace behavioral style scores and employer collaboration guide."
+        },
+        "completedTests": {
+          "type": "array",
+          "description": "List of completed standardized test identifiers (mbti, big_five, disc)."
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "mbtiType",
+        "mbtiTitle",
+        "workStyle",
+        "extraversion",
+        "intuition",
+        "thinking",
+        "judging",
+        "strengths",
+        "idealRoles",
+        "summary",
+        "isPublic",
+        "completedAt",
+        "updatedAt"
+      ]
+    },
+    "MondayDeal": {
+      "title": "MondayDeal",
+      "description": "Weekly Monday Market discounted service deal published by a verified freelancer or admin.",
+      "type": "object",
+      "properties": {
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["web-dev", "design", "content", "marketing", "engineering", "admin"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1200
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "dealPrice": {
+          "type": "number"
+        },
+        "deliveryDays": {
+          "type": "number"
+        },
+        "quotaLimit": {
+          "type": "number"
+        },
+        "claimedCount": {
+          "type": "number"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sellerId",
+        "sellerName",
+        "title",
+        "category",
+        "description",
+        "originalPrice",
+        "discountPercent",
+        "dealPrice",
+        "deliveryDays",
+        "quotaLimit",
+        "claimedCount",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "Customer-submitted sponsored business advertisement moderated by site administrators.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 360
+        },
+        "targetUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 240
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "placement": {
+          "type": "string",
+          "enum": ["home_banner", "projects_sidebar", "shop_banner"]
+        },
+        "budgetToman": {
+          "type": "number"
+        },
+        "durationDays": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_review", "active", "paused", "rejected"]
+        },
+        "clicksCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "brandName",
+        "title",
+        "description",
+        "targetUrl",
+        "ctaLabel",
+        "placement",
+        "budgetToman",
+        "durationDays",
+        "status",
+        "clicksCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterviewRoom": {
+      "title": "InterviewRoom",
+      "description": "Private 1-on-1 video interview conference room between an employer and a freelancer.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "roomSlug": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "scheduledAtText": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "agenda": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "live", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "projectTitle",
+        "clientId",
+        "clientName",
+        "freelancerId",
+        "freelancerName",
+        "roomSlug",
+        "scheduledAtText",
+        "durationMinutes",
+        "agenda",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterviewMessage": {
+      "title": "InterviewMessage",
+      "description": "Real-time text message exchanged inside a private employer-freelancer interview conference room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freelancerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "clientId",
+        "freelancerId",
+        "senderId",
+        "senderName",
+        "body",
+        "createdAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Real-time per-user notification for project status transitions, conference room messages, and administrative notices.",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["project_status", "conference_message", "admin_announcement"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "refId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetView": {
+          "type": "string",
+          "enum": ["projects", "workspace", "escrow", "admin", "home"]
+        },
+        "targetTab": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recipientId",
+        "senderId",
+        "senderName",
+        "category",
+        "title",
+        "body",
+        "refId",
+        "targetView",
+        "targetTab",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "AdminAnnouncement": {
+      "title": "AdminAnnouncement",
+      "description": "Platform-wide real-time announcement broadcast by administrators to users.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["info", "important", "warning"]
+        },
+        "targetAudience": {
+          "type": "string",
+          "enum": ["all", "freelancers", "employers"]
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "body",
+        "priority",
+        "targetAudience",
+        "authorId",
+        "authorName",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private user account, PII email, and wallet balances."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Real-time personal notifications for project status updates, conference room messages, and admin notices."
+    },
+    "/users/{userId}/savedItems/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Private user bookmarks for saved projects and saved Prozhalinx Shop packages."
+    },
+    "/users/{userId}/identityVerifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/IdentityVerification" },
+      "description": "Private immutable Shahkar mobile-to-national-ID verification audit records per user."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public PII-free freelancer and client profile cards."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Marketplace freelance projects."
+    },
+    "/projects/{projectId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/Proposal" },
+      "description": "Freelancer bids attached to a specific parent project."
+    },
+    "/projects/{projectId}/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/ProjectMilestone" },
+      "description": "Project task milestones linked to visual progress tracking and escrow payment releases."
+    },
+    "/shopPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/ShopPackage" },
+      "description": "Prozhalinx Shop packaged freelance services."
+    },
+    "/shopOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ShopOrder" },
+      "description": "Direct orders placed on Prozhalinx Shop packages."
+    },
+    "/escrowContracts/{escrowId}": {
+      "schema": { "$ref": "#/entities/EscrowContract" },
+      "description": "Safe Payment escrow records linking projects or shop orders with wallet balances."
+    },
+    "/walletTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Immutable financial ledger entries per user."
+    },
+    "/projectThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/ProjectThread" },
+      "description": "Real-time private conversation threads between project clients and freelancers."
+    },
+    "/projectThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ThreadMessage" },
+      "description": "Real-time messages within a project conversation thread."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified immutable ratings and reviews for completed projects and shop service orders."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Admin-managed editorial news, tutorials, and success stories for SEO and user engagement."
+    },
+    "/consultationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ConsultationRequest" },
+      "description": "Private project scoping consultation requests submitted by authenticated users."
+    },
+    "/resumes/{userId}": {
+      "schema": { "$ref": "#/entities/Resume" },
+      "description": "Ponisha-inspired structured resumes owned 1:1 per user and optionally visible on public profiles."
+    },
+    "/personalityResults/{userId}": {
+      "schema": { "$ref": "#/entities/PersonalityResult" },
+      "description": "Career personality assessment results owned 1:1 per user."
+    },
+    "/mondayDeals/{dealId}": {
+      "schema": { "$ref": "#/entities/MondayDeal" },
+      "description": "Monday Market weekly discounted service deals."
+    },
+    "/adCampaigns/{adId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "Customer-submitted sponsored business ad campaigns moderated by admins."
+    },
+    "/interviewRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/InterviewRoom" },
+      "description": "Private 1-on-1 employer and freelancer video interview conference rooms."
+    },
+    "/interviewRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/InterviewMessage" },
+      "description": "Real-time text messages inside a private interview conference room."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AdminAnnouncement" },
+      "description": "Real-time platform-wide announcements broadcast by administrators."
+    }
+  }
+}
